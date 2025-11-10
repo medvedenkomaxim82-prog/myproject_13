@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати товар</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+        form { background: white; padding: 20px; border-radius: 8px; max-width: 400px; }
+        input, textarea, select { width: 100%; margin-bottom: 10px; padding: 8px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 8px 15px; border: none; background: #007bff; color: white; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Додати новий товар</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Зберегти</button>
+    </form>
+    <p><a href="{% url 'home' %}">⬅ Назад</a></p>
+</body>
+</html>

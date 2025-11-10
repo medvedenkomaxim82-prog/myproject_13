@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин</title>
+    <style>
+        body { font-family: Arial; background: #f9f9f9; padding: 20px; }
+        .product { background: white; padding: 10px; margin-bottom: 10px; border-radius: 8px; }
+        a { text-decoration: none; color: blue; }
+        .pagination a, .pagination span { margin: 4px; padding: 5px 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .pagination span { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Список товарів</h1>
+    <a href="{% url 'add_product' %}">➕ Додати товар</a>
+    <hr>
+
+    {% for product in page_obj %}
+        <div class="product">
+            <h2>{{ product.name }} ({{ product.rating }}⭐)</h2>
+            <p>{{ product.description }}</p>
+            <p><b>{{ product.price }} грн</b></p>
+        </div>
+    {% empty %}
+        <p>Немає товарів</p>
+    {% endfor %}
+
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+        {% endif %}
+        <span>Сторінка {{ page_obj.number }} з {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Вперед</a>
+        {% endif %}
+    </div>
+
+    {% if request.COOKIES.last_action %}
+        <p><i>{{ request.COOKIES.last_action }}</i></p>
+    {% endif %}
+</body>
+</html>
